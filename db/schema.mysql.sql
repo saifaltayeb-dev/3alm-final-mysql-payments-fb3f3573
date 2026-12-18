@@ -274,7 +274,7 @@ CREATE TABLE IF NOT EXISTS owner_subscriptions (
   updated_at BIGINT NOT NULL,
   ended_at BIGINT NULL,
   -- MySQL has no partial indexes: a generated column makes "one active subscription per owner" a real unique constraint
-  active_owner BIGINT GENERATED ALWAYS AS (IF(status = 'active', owner_id, NULL)) STORED,
+  active_owner BIGINT GENERATED ALWAYS AS (IF(status = 'active', owner_id, NULL)) VIRTUAL,
   UNIQUE KEY ux_sub_active (active_owner),
   KEY idx_sub_owner (owner_id, created_at),
   CONSTRAINT fk_sub_owner FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -371,7 +371,7 @@ CREATE TABLE IF NOT EXISTS refund_requests (
   updated_at BIGINT NOT NULL,
   processed_at BIGINT NULL,
   -- one open request per booking (partial-index equivalent)
-  open_booking VARCHAR(24) GENERATED ALWAYS AS (IF(status IN ('pending','approved','processing'), booking_id, NULL)) STORED,
+  open_booking VARCHAR(24) GENERATED ALWAYS AS (IF(status IN ('pending','approved','processing'), booking_id, NULL)) VIRTUAL,
   UNIQUE KEY ux_refund_open (open_booking),
   KEY idx_refund_status (status, created_at),
   KEY idx_refund_user (user_id),
