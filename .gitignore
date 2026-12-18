@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+# قاعدة البيانات والصور والإيصالات المرفوعة (على Railway تكون على الـ Volume في /data)
+server/data/
+data/
+*.db
+*.db-shm
+*.db-wal
+# ناتج بناء الواجهة (يُنشأ بـ npm run build)
+frontend/dist/
+.DS_Store

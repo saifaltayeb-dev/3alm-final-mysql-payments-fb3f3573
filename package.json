@@ -1,0 +1,33 @@
+{
+  "name": "3alm-elshabab",
+  "version": "3.0.0",
+  "private": true,
+  "description": "منصة حجز ملاعب سوهاج: خادم Node.js بلا حزم + واجهة React. دفع Paymob أو InstaPay أو فودافون كاش. (Node.js 22+)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm install --no-audit --no-fund && npm --prefix frontend install --include=dev --no-audit --no-fund && npm --prefix frontend run build",
+    "start": "node --no-warnings server/server.js",
+    "test": "node --no-warnings tests/api.test.js",
+    "test:payments": "node --no-warnings tests/payments.test.js",
+    "test:manual": "node --no-warnings tests/manual.test.js",
+    "test:trust": "node --no-warnings tests/trust.test.js",
+    "test:qr": "node --no-warnings tests/qr.test.js",
+    "test:all": "npm test && npm run test:payments && npm run test:finance && npm run test:manual && npm run test:trust && npm run test:qr && npm run test:email && npm run test:google && npm run test:verify && npm run test:mysql",
+    "test:email": "node --no-warnings tests/email.test.js",
+    "test:google": "node --no-warnings tests/google.test.js",
+    "test:finance": "node --no-warnings tests/finance.test.js",
+    "db:migrate": "node --no-warnings -e \"require('./server/finance')\"",
+    "test:mysql": "node --no-warnings tests/mysql-schema.test.js",
+    "db:migrate:mysql": "node --no-warnings server/mysql-migrate.js",
+    "test:verify": "node --no-warnings tests/verify-code.test.js"
+  },
+  "dependencies": {
+    "mysql2": "^3.27.0",
+    "nodemailer": "^10.6.3"
+  },
+  "devDependencies": {
+    "node-sql-parser": "^5.4.0"
+  }
+}

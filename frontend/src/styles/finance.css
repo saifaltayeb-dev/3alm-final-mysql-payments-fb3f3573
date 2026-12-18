@@ -1,0 +1,35 @@
+/* صفحات المالية والاشتراكات — تُكمل أنماط payment.css وتستخدم نفس متغيرات style.css */
+.fin-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fin-current { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 18px; }
+.fin-current b { font-size: 1.02rem; }
+.fin-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; }
+.fin-filters label, .fin-form label { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; color: var(--text-soft); }
+.fin-filters input, .fin-filters select, .fin-form input, .fin-form select {
+  background: var(--bg-input, var(--panel)); color: var(--text); border: 1px solid var(--border-light); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: .86rem;
+}
+.fin-form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 14px; margin: 14px 0; border: 1px dashed var(--border-light); border-radius: 12px; }
+.fin-form h4 { width: 100%; margin: 0 0 4px; font-size: .95rem; }
+.fin-form .hint { width: 100%; margin: 0; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.plan-card { position: relative; background: var(--panel); border: 1px solid var(--border-light); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.plan-card.on { border-color: var(--primary, #22c55e); box-shadow: 0 0 0 1px var(--primary, #22c55e) inset; }
+.plan-badge { position: absolute; top: 12px; inset-inline-end: 12px; font-size: .72rem; background: var(--primary, #22c55e); color: #0a0f0d; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+.plan-card h3 { margin: 0; font-size: 1.15rem; }
+.plan-price { font-size: 1.7rem; font-weight: 800; display: flex; flex-direction: column; }
+.plan-price small { font-size: .74rem; font-weight: 500; color: var(--text-soft); margin-top: 2px; }
+.plan-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: .86rem; }
+.plan-list i { color: var(--primary, #22c55e); margin-inline-end: 8px; }
+.plan-card .hint { margin: 0; }
+.plan-card .btn-block, .plan-card button { margin-top: auto; }
+.pay-steps { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; }
+.pay-steps li { display: flex; align-items: center; gap: 10px; color: var(--text-soft); font-size: .9rem; }
+.pay-steps li.done { color: var(--text); }
+.pay-steps li.on { color: var(--text); font-weight: 600; }
+.pay-steps li i { width: 18px; text-align: center; }
+.neg { color: var(--yellow, #f59e0b); }
+@media (max-width: 640px) { .fin-form { flex-direction: column; align-items: stretch; } }
+
+/* كود تأكيد البريد */
+.code-input { width: 100%; text-align: center; letter-spacing: 10px; font-family: Consolas, monospace; font-size: 1.6rem; font-weight: 700;
+  padding: 14px 10px; border-radius: 12px; border: 1px solid var(--border-light); background: var(--bg-input, var(--panel)); color: var(--text); }
+.code-input:focus { outline: 2px solid var(--primary, #22c55e); outline-offset: 1px; }
